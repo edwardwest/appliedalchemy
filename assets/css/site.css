@@ -94,6 +94,12 @@ ul, ol { padding: 0; list-style: none; }
 /* Home page headline: larger, and aligned with the logo instead of the right-hand column. */
 .statement--lead { font-size: clamp(40px, 5.1vw, 60px); }
 .hero .statement--lead { max-width: 900px; }
+/* Both sentences in ink, with a little air between them. */
+.statement--lead span { color: inherit; }
+.statement--lead span.block { margin-top: 0.4em; }
+/* Home page hero fills the first screen: the 76px header plus this make exactly one viewport. */
+.hero--full { display: flex; align-items: center; box-sizing: border-box; min-height: calc(100vh - 76px); min-height: calc(100svh - 76px); }
+.hero--full .section__inner { flex: 1 1 auto; }
 /* Home page closing call to action: aligned with the logo, like the headline. */
 .cta--left .statement { max-width: 900px; }
 
