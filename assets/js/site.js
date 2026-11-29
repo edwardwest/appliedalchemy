@@ -109,6 +109,31 @@ document.querySelectorAll('[data-story]').forEach(story => {
   calm.addEventListener('change', fit);
   if (document.fonts) document.fonts.ready.then(fit);
   fit();
+
+  // EXPERIMENT (remove before merging): switch between layout options with ?story=a|b|c or the pill.
+  const options = [['', 'Current'], ['a', 'A'], ['b', 'B'], ['c', 'C']];
+  const pill = document.createElement('div');
+  pill.className = 'story-switch';
+  pill.setAttribute('role', 'group');
+  pill.setAttribute('aria-label', 'Layout option');
+  const choose = v => {
+    if (v) story.dataset.variant = v; else delete story.dataset.variant;
+    pill.querySelectorAll('button').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.v === v)));
+    const url = new URL(location.href);
+    if (v) url.searchParams.set('story', v); else url.searchParams.delete('story');
+    history.replaceState(null, '', url);
+    story.classList.remove('story--on'); // measure the new layout from scratch
+    fit();
+  };
+  options.forEach(([v, name]) => {
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.dataset.v = v; btn.textContent = name;
+    btn.addEventListener('click', () => choose(v));
+    pill.append(btn);
+  });
+  document.body.append(pill);
+  const asked = new URLSearchParams(location.search).get('story') || '';
+  choose(options.some(([v]) => v === asked) ? asked : '');
 });
 
 // Project pop-ups. Any link with data-project opens the <dialog> with that id when it is on the

@@ -156,6 +156,50 @@ ul, ol { padding: 0; list-style: none; }
 /* The incoming section waits for the outgoing one to clear, then fades in. Opacity only: the text never moves. */
 .story--on .story__state.is-active { opacity: 1; visibility: visible; transition: opacity .8s ease .35s, visibility 0s .35s; }
 
+/* ── EXPERIMENT (remove before merging): alternative hierarchy/spacing for the scroll-story sections.
+   Chosen with ?story=a|b|c or the switcher pill; no attribute = the standard section layout. ── */
+
+/* A — Eyebrow + lead. One column aligned with the logo: quiet label, large all-ink statement, roomier support text. */
+.story[data-variant="a"] .section__inner { flex-direction: column; flex-wrap: nowrap; gap: 20px; }
+.story[data-variant="a"] .section__label, .story[data-variant="a"] .section__body { flex: none; }
+.story[data-variant="a"] .label h2 { color: var(--muted); }
+.story[data-variant="a"] .label::before { opacity: .55; }
+.story[data-variant="a"] .statement { font-size: clamp(34px, 4.4vw, 52px); max-width: 920px; margin-bottom: 20px; }
+.story[data-variant="a"] .statement span { color: inherit; }
+.story[data-variant="a"] .section__body--stack > p:not(.statement) { font-size: 18px; line-height: 1.45; max-width: 640px; }
+
+/* B — Split. Statement on the left, supporting text in a narrow right-hand column, tops aligned. */
+.story[data-variant="b"] .section__inner { flex-direction: column; flex-wrap: nowrap; gap: 28px; }
+.story[data-variant="b"] .section__label, .story[data-variant="b"] .section__body { flex: none; }
+.story[data-variant="b"] .statement { font-size: clamp(30px, 3.6vw, 46px); margin-bottom: 12px; }
+@media (min-width: 900px) {
+  .story[data-variant="b"] .section__inner { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); column-gap: 72px; row-gap: 16px; align-items: start; }
+  .story[data-variant="b"] .section__label { grid-column: 1 / -1; margin-bottom: 16px; }
+  .story[data-variant="b"] .section__body { display: contents; }
+  .story[data-variant="b"] .statement { grid-column: 1; grid-row: 2 / span 6; margin-bottom: 0; }
+  .story[data-variant="b"] .section__body > :not(.statement) { grid-column: 2; }
+  .story[data-variant="b"] .section__body > p:not(.statement):nth-child(2) { padding-top: 6px; }
+}
+
+/* C — Indexed. Label and 01 / 03 on a ruled line, all-ink statement, supporting text in two columns beneath. */
+.story[data-variant="c"] .story__panel { counter-reset: story; }
+.story[data-variant="c"] .story__state { counter-increment: story; }
+.story[data-variant="c"] .section__inner { flex-direction: column; flex-wrap: nowrap; gap: 28px; }
+.story[data-variant="c"] .section__label, .story[data-variant="c"] .section__body { flex: none; }
+.story[data-variant="c"] .section__label { border-bottom: 1px solid var(--rule); padding-bottom: 14px; }
+.story[data-variant="c"] .label::after { content: counter(story, decimal-leading-zero) " / 03"; margin-left: auto; color: var(--muted); }
+.story[data-variant="c"] .section__body--stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px 56px; max-width: 920px; }
+.story[data-variant="c"] .statement { grid-column: 1 / -1; font-size: clamp(30px, 3.8vw, 46px); margin-bottom: 20px; }
+.story[data-variant="c"] .statement span { color: inherit; }
+@media (min-width: 700px) {
+  .story[data-variant="c"] .section__body--stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.story-switch { position: fixed; z-index: 50; left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; gap: 2px; padding: 4px; border-radius: 999px; background: var(--ink); box-shadow: 0 2px 10px rgb(0 0 0 / 16%); font-size: 14px; }
+.story-switch button { border: 0; border-radius: 999px; padding: 6px 12px; background: none; color: var(--ground); font: inherit; cursor: pointer; opacity: .6; }
+.story-switch button[aria-pressed="true"] { background: var(--ground); color: var(--ink); opacity: 1; }
+/* ── end experiment ── */
+
 /* Featured projects slider */
 .projects { padding-bottom: 64px; }
 .projects__head { max-width: var(--wrap); margin: 0 auto; padding: 80px var(--gutter) 0; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 24px; }
