@@ -78,6 +78,39 @@ document.querySelectorAll('[data-slider]').forEach(root => {
   sync();
 });
 
+// Scroll story (home page): pin the panel and fade its sections in turn as the page scrolls.
+// Only switched on when motion is allowed and the tallest section fits the screen; otherwise
+// the sections stay stacked as normal.
+document.querySelectorAll('[data-story]').forEach(story => {
+  const states = [...story.querySelectorAll('.story__state')];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const START = 0.25; // first section appears once the block's top is this far down the screen
+  let on = false;
+  story.style.setProperty('--n', states.length);
+  const update = () => {
+    if (!on) return;
+    const rect = story.getBoundingClientRect();
+    const distance = story.offsetHeight - window.innerHeight;
+    let active = -1;
+    if (distance > 0 && rect.top <= window.innerHeight * START) {
+      active = Math.min(states.length - 1, Math.max(0, Math.floor(-rect.top / distance * states.length)));
+    }
+    states.forEach((s, i) => s.classList.toggle('is-active', i === active));
+  };
+  const fit = () => {
+    const tallest = Math.max(...states.map(s => s.offsetHeight));
+    on = !calm.matches && tallest <= window.innerHeight;
+    story.classList.toggle('story--on', on);
+    if (!on) states.forEach(s => s.classList.remove('is-active'));
+    update();
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', fit);
+  calm.addEventListener('change', fit);
+  if (document.fonts) document.fonts.ready.then(fit);
+  fit();
+});
+
 // Project pop-ups. Any link with data-project opens the <dialog> with that id when it is on the
 // page ("View full project" on the home page, every name on the Projects page). Without JS those
 // links go to /projects/#name instead. Clicking the dimmed backdrop closes; Escape is built in.

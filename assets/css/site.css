@@ -138,6 +138,18 @@ ul, ol { padding: 0; list-style: none; }
 .bar { margin-top: 24px; background: var(--panel); border-radius: var(--radius); padding: 8px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px; }
 .bar span { color: var(--muted); }
 
+/* Scroll story (home page): a tall block whose panel pins to the screen while its sections fade
+   one into the next. site.js adds .story--on only when every section fits the screen and motion
+   is allowed; otherwise these stay ordinary stacked sections. --per is the scroll per section. */
+.story--on { position: relative; --per: 75vh; height: calc(100vh + var(--n, 3) * var(--per)); height: calc(100svh + var(--n, 3) * var(--per)); }
+.story--on::before { content: ""; position: absolute; top: 0; left: calc(50% - 50vw); width: 100vw; border-top: 1px solid var(--rule); pointer-events: none; }
+.story--on .story__panel { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; align-items: center; }
+.story--on .story__state { grid-area: 1 / 1; width: 100%; opacity: 0; visibility: hidden; transform: translateY(16px); transition: opacity .4s ease, transform .4s ease, visibility 0s .4s; }
+.story--on .story__state::before { display: none; }
+.story--on .story__state .section__inner { padding-top: 24px; padding-bottom: 24px; }
+/* The incoming section waits for the outgoing one to clear, then fades up. */
+.story--on .story__state.is-active { opacity: 1; visibility: visible; transform: none; transition: opacity .8s ease .35s, transform .8s ease .35s, visibility 0s .35s; }
+
 /* Featured projects slider */
 .projects { padding-bottom: 64px; }
 .projects__head { max-width: var(--wrap); margin: 0 auto; padding: 80px var(--gutter) 0; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 24px; }
